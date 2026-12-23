@@ -6,146 +6,178 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Get started with Harmony Care</title>
 <meta name="description" content="Tell us a bit about you and what you are looking for. Nothing here is compulsory.">
+<link rel="icon" type="image/webp" href="../img/w/emblem-360.webp">
 <style>
+/* The same faces, margin and type scale as the home page. */
+@font-face{font-family:"HC Cond";font-weight:200;font-display:swap;src:url(../fonts/fira-sans-condensed-200.woff2) format("woff2")}
+@font-face{font-family:"HC Cond";font-weight:400;font-display:swap;src:url(../fonts/fira-sans-condensed-400.woff2) format("woff2")}
+@font-face{font-family:"HC Cond";font-weight:600;font-display:swap;src:url(../fonts/fira-sans-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"HC Cond";font-weight:700;font-display:swap;src:url(../fonts/fira-sans-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"HC Serif";font-weight:400;font-display:swap;src:url(../fonts/pagella-regular.woff2) format("woff2")}
+@font-face{font-family:"HC Serif";font-weight:700;font-display:swap;src:url(../fonts/pagella-bold.woff2) format("woff2")}
 :root{
   --paper:#FBF7EF;--plate:#FFFDF9;--ink:#2E2A26;--muted:#5F564C;
   --rule:#DFD5C4;--hair:#E7DFD1;--accent:#38553E;--forest:#38553E;
   --sage:#9EAE8F;--cream:#F3E3CA;--warn:#8A4B2A;
-  --serif:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;
-  --cond:"Avenir Next Condensed","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  --gut:clamp(1.25rem,4vw,3rem);
+  --serif:Palatino,"Palatino Linotype","Book Antiqua","HC Serif",Georgia,serif;
+  --cond:"Avenir Next Condensed","HC Cond","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --gut:clamp(20px,3.2vw,110px);
+  --nav-h:5.6rem;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#141712;--plate:#1B1F19;--ink:#EFE8DB;--muted:#B3AA9C;
   --rule:#333A30;--hair:#272C24;--accent:#A7C08F;--forest:#A7C08F;--cream:#242820;--warn:#E0A87F;}}
 *{box-sizing:border-box}
+html{font-size:clamp(1.0625rem,calc(.65rem + .5vw),1.75rem);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-  font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,legend,.lbl,.btn,.wm{font-family:var(--cond)}
-h1,h2{margin:0;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+  font-size:1.125rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,legend,.btn,.wm,.nav{font-family:var(--cond)}
+h1,h2{margin:0;line-height:.96;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:46rem;margin:0 auto;padding:0 var(--gut)}
 
-.skip{position:absolute;left:-9999px;top:0;background:var(--forest);color:var(--paper);
-  padding:.85rem 1.2rem;z-index:99;font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:.8125rem}
-.skip:focus{left:0}
+.skip{position:absolute;left:var(--gut);top:-6rem;z-index:99;background:var(--forest);color:var(--paper);
+  padding:.8rem 1.2rem;font-family:var(--cond);font-weight:600;text-decoration:none}
+.skip:focus{top:.6rem}
 
-.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1.5rem;
-  padding:1.1rem clamp(1.25rem,4vw,3rem);background:color-mix(in srgb,var(--paper) 92%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.wm-link{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--ink);margin-right:auto}
-.wm-link img{width:4.2rem;height:auto}
-.nav .l{font-family:var(--cond);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;
-  text-decoration:none;color:var(--ink);opacity:.72}
-.nav .l:hover{opacity:1}
-@media(max-width:64rem){.nav .l{display:none}}
-.btn.small{padding:.7rem 1.1rem;font-size:.6875rem}
-.wm{line-height:1}
-.wm .a{font-size:1.45rem;font-weight:700}
-.wm .b{font-size:1.45rem;font-weight:200}
-.wm .s{display:block;font-size:.5rem;letter-spacing:.32em;color:var(--muted);margin-top:.22rem;
-  border-top:1px solid var(--rule);padding-top:.22rem}
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(1rem,2vw,2.4rem);
+  padding:.7rem var(--gut);background:color-mix(in srgb,var(--paper) 94%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.wm-link{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--ink);margin-right:auto}
+.wm-link img{width:3.7rem;height:auto}
+.nav .l{font-size:1.0625rem;text-decoration:none;color:var(--ink);white-space:nowrap;padding:.6rem 0;
+  border-bottom:1.5px solid transparent}
+.nav .l:hover{border-bottom-color:currentColor}
+.nav .btn .short{display:none}
+@media(max-width:60em){.nav{gap:.7rem}.nav .l{display:none}
+  .nav .wm-link{gap:.6rem}
+  .nav .wm-link img{width:clamp(2.7rem,14vw,3.4rem)}
+  .nav .wm .a,.nav .wm .b{font-size:clamp(1.1rem,6vw,1.45rem)}
+  .nav .wm .s{font-size:clamp(.4rem,2.2vw,.54rem);letter-spacing:.3em}
+  .nav .btn{padding-inline:1rem;white-space:nowrap}
+  .nav .btn .num{display:none}.nav .btn .short{display:inline}}
+.wm{line-height:1;display:block;white-space:nowrap}
+.wm .a{font-size:1.9rem;font-weight:700;letter-spacing:-.01em}
+.wm .b{font-size:1.9rem;font-weight:200}
+.wm .sp{font-size:0}
+.wm .s{display:block;font-size:.62rem;letter-spacing:.34em;color:var(--muted);margin-top:.3rem;
+  border-top:1px solid var(--rule);padding-top:.3rem}
 
-.intro{padding:clamp(2.5rem,6vw,4.5rem) 0 1.5rem}
-.lbl{font-size:.6875rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.8rem}
-h1{font-size:clamp(2rem,5.6vw,3.4rem);font-weight:700}
-.intro p{margin-top:1.2rem;font-size:1.125rem;color:var(--muted)}
-.intro .note{margin-top:1.5rem;padding:1.1rem 1.25rem;background:var(--cream);border-radius:3px;
-  font-size:1rem;color:var(--ink)}
+/* The page runs the width of the window. The words stay beside the form on
+   a wide screen, and the form's parts sit side by side when there is room. */
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gut);align-items:start;
+  padding:0 var(--gut) clamp(3.5rem,8vw,7rem)}
+.wrap{min-width:0}
+.intro{position:sticky;top:var(--nav-h);padding-top:clamp(2rem,5vw,5rem)}
+h1{font-size:clamp(2.8rem,7.4vw,10rem);font-weight:700;letter-spacing:-.035em}
+.intro p{margin-top:1.2rem;font-size:clamp(1.125rem,1.45vw,1.5rem);line-height:1.45;max-width:27em}
+.intro .note{margin-top:1.6rem;padding:1.2rem 1.4rem;background:var(--cream);max-width:34em}
+.intro .note p{margin:0;font-size:1.125rem;color:var(--ink)}
+.intro .off{margin-top:1.2rem;padding:1.2rem 1.4rem;border:1.5px solid var(--warn);color:var(--warn);max-width:34em}
+.intro .off[hidden]{display:none}
+.intro .off p{margin:0;font-size:1.125rem;color:inherit}
+@media(max-width:60em){main{grid-template-columns:minmax(0,1fr);gap:0}.intro{position:static}}
 
-form.wrap{padding-block-end:clamp(3.5rem,8vw,6rem)}
+form.wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,29rem),1fr));column-gap:var(--gut);
+  padding-top:clamp(.5rem,3vw,3.2rem)}
 /* the legend sits above its own rule rather than cutting through it */
-fieldset{border:0;margin:2.75rem 0 0;padding:0}
-legend{display:block;width:100%;font-size:1.35rem;font-weight:700;padding:0 0 .6rem;
-  letter-spacing:-.01em;border-bottom:2px solid var(--forest);margin-bottom:1.25rem}
-.hint{margin-top:.5rem;color:var(--muted);font-size:1rem}
-.f{margin-top:1.75rem;display:flex;flex-direction:column}
+fieldset{border:0;margin:2.2rem 0 0;padding:0;min-width:0}
+legend{display:block;width:100%;font-size:clamp(1.6rem,2.3vw,2.9rem);font-weight:700;padding:0 0 .5rem;
+  letter-spacing:-.02em;line-height:1;border-bottom:2px solid var(--forest);margin-bottom:1.1rem}
+.hint{margin-top:.5rem;color:var(--muted);font-size:1.0625rem}
+.f{margin-top:1.6rem;display:flex;flex-direction:column}
 .f>input,.f>select,.f>textarea{margin-top:auto}
-.f>label,.f .q{display:block;font-weight:600;margin-bottom:.15rem}
-.f .help{display:block;color:var(--muted);font-size:.9375rem;margin-bottom:.55rem}
+.f>label,.f .q{display:block;font-weight:700;margin-bottom:.15rem}
+.f .help{display:block;color:var(--muted);font-size:1rem;margin-bottom:.55rem}
 input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
-  width:100%;font:inherit;font-size:1.0625rem;color:var(--ink);
-  background:var(--plate);border:1.5px solid var(--rule);border-radius:3px;
-  padding:0 .85rem;height:3.35rem;line-height:1.2}
+  width:100%;font:inherit;font-size:1.125rem;color:var(--ink);
+  background:var(--plate);border:1.5px solid var(--rule);border-radius:0;
+  padding:0 .9rem;height:3.4rem;line-height:1.2}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
   linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 1.35rem) 1.45rem,calc(100% - 1.05rem) 1.45rem;
+  background-position:calc(100% - 1.35rem) 1.5rem,calc(100% - 1.05rem) 1.5rem;
   background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:2.75rem}
-textarea{height:auto;padding:.75rem .85rem;line-height:1.6}
+textarea{height:auto;padding:.75rem .9rem;line-height:1.5}
 textarea{min-height:7rem;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .opts{display:grid;gap:.5rem;margin-top:.35rem}
-.opt{display:flex;gap:.75rem;align-items:flex-start;padding:.7rem .85rem;
-  background:var(--plate);border:1.5px solid var(--rule);border-radius:3px;cursor:pointer}
+.opt{display:flex;gap:.8rem;align-items:flex-start;padding:.8rem .9rem;
+  background:var(--plate);border:1.5px solid var(--rule);border-radius:0;cursor:pointer}
 .opt:hover{border-color:var(--sage)}
-.opt input{margin:.25rem 0 0;width:1.15rem;height:1.15rem;flex:none;accent-color:var(--forest)}
-.opt span{font-size:1rem}
-.opt b{display:block;font-weight:600}
-.opt i{display:block;font-style:normal;color:var(--muted);font-size:.9375rem}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.25rem;align-items:stretch}
+.opt input{margin:.2rem 0 0;width:1.3rem;height:1.3rem;flex:none;accent-color:var(--forest)}
+.opt span{font-size:1.0625rem}
+.opt b{display:block;font-weight:700}
+.opt i{display:block;font-style:normal;color:var(--muted);font-size:1rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.25rem;align-items:stretch}
 
-.consent{margin-top:2.5rem;padding:1.4rem 1.5rem;border:1.5px solid var(--rule);
-  border-left:4px solid var(--accent);border-radius:3px;background:var(--plate)}
-.consent h2{font-size:1.15rem;font-weight:700;margin-bottom:.6rem}
-.consent p{font-size:1rem;color:var(--muted)}
+.consent{grid-column:1/-1;margin-top:2.6rem;padding:1.5rem 1.6rem;border:1.5px solid var(--rule);background:var(--plate)}
+.consent h2{font-size:clamp(1.5rem,2vw,2.4rem);font-weight:700;margin-bottom:.7rem}
+.consent p{font-size:1.0625rem;color:var(--muted);max-width:44em}
 .consent p+p{margin-top:.7rem}
 
-.actions{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-.btn{font-family:var(--cond);font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;
-  padding:1rem 1.6rem;border-radius:3px;cursor:pointer;border:1.5px solid var(--forest);
-  background:var(--forest);color:var(--paper)}
+.actions{grid-column:1/-1;margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--cond);font-size:1.0625rem;font-weight:600;
+  letter-spacing:.01em;line-height:1;text-decoration:none;min-height:3rem;padding:.2rem 1.5rem;border-radius:0;cursor:pointer;
+  border:1.5px solid var(--forest);background:var(--forest);color:var(--paper)}
 .btn:hover{background:var(--ink);border-color:var(--ink)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
-.status{font-size:1rem}
+.btn.small{min-height:2.8rem}
+.actions .btn{font-size:1.3rem;min-height:3.8rem;padding-inline:2.2rem}
+.status{font-size:1.125rem}
 .status[hidden]{display:none}
 .status.bad{color:var(--warn)}
-.err{color:var(--warn);font-size:.9375rem;margin-top:.35rem}
+.err{color:var(--warn);font-size:1.0625rem;margin-top:.35rem}
 .err[hidden]{display:none}
 
-.end-art{overflow:clip;border-top:1px solid var(--rule);background:var(--cream)}
-.end-art img{width:100%;height:clamp(13rem,30vw,24rem);object-fit:cover;object-position:center 34%}
-.foot{border-top:1px solid var(--rule);background:var(--plate);padding-block:clamp(2.5rem,5vw,4rem) 3rem}
-.foot-in{max-width:66rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem);
-  display:flex;flex-wrap:wrap;gap:2.5rem 3rem;align-items:flex-start}
-.foot-in .wm-link img{width:6rem}
-.foot-in .wm .a,.foot-in .wm .b{font-size:2rem}
-.foot-links{display:flex;gap:2.5rem;margin-left:auto;flex-wrap:wrap}
-.foot-col{display:flex;flex-direction:column;gap:.5rem}
-.foot-col h4{font-family:var(--cond);font-size:.5625rem;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 .3rem;font-weight:400}
-.foot-col a{font-size:.875rem;text-decoration:none;color:var(--ink);
-  border-bottom:1px solid transparent;width:fit-content}
+.end-art{overflow:clip;border-top:1px solid var(--rule);background:#FBF7EF}
+.end-art img{width:100%;height:clamp(13rem,34vw,70svh);object-fit:cover;object-position:center 34%}
+.foot{border-top:1px solid var(--rule);background:var(--plate);padding:clamp(3rem,6vw,6rem) var(--gut) 3rem}
+.foot-in{display:flex;flex-wrap:wrap;gap:2.5rem var(--gut);align-items:flex-start}
+.foot-in .wm-link{flex:1 1 20rem;min-width:0;gap:1rem}
+.foot-in .wm-link img{width:clamp(5.6rem,15vw,15rem);flex:none}
+.foot-in .wm .a,.foot-in .wm .b{font-size:clamp(2rem,5.6vw,6rem)}
+.foot-in .wm .s{font-size:clamp(.62rem,1.25vw,1.3rem);padding-top:.5rem;margin-top:.5rem}
+.foot-links{display:flex;gap:clamp(2rem,4vw,5rem);margin-left:auto;flex-wrap:wrap}
+@media(max-width:48em){.foot-links{margin-left:0}}
+@media(max-width:30em){.foot-in .wm-link img{width:4.2rem}.foot-in .wm .a,.foot-in .wm .b{font-size:7.4vw}
+  .foot-in .wm .s{font-size:2.4vw;letter-spacing:.3em}}
+.foot-col{display:flex;flex-direction:column;gap:.2rem}
+.foot-col .foot-h{font-family:var(--cond);font-size:1rem;color:var(--muted);margin:0 0 .3rem}
+.foot-col a{font-family:var(--cond);font-size:1.25rem;font-weight:600;text-decoration:none;color:var(--ink);padding:.3rem 0;
+  border-bottom:1.5px solid transparent;width:fit-content}
 .foot-col a:hover{border-bottom-color:var(--accent)}
-.ack{max-width:66rem;margin:clamp(2rem,4vw,3rem) auto 0;padding:1.5rem clamp(1.25rem,4vw,3rem) 0;
-  border-top:1px solid var(--hair);font-size:.8125rem;line-height:1.6;color:var(--muted)}
-.ack b{color:var(--ink);font-weight:600}
-.fine{margin-top:1.25rem;font-size:.75rem}
-.quiet{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
-.quiet:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.ack{margin-top:clamp(2rem,5vw,4rem);padding-top:1.5rem;border-top:1px solid var(--hair);
+  font-size:1.0625rem;line-height:1.55;max-width:44em}
+.ack b{font-weight:700}
+.fine{margin-top:1.4rem;font-size:1rem;color:var(--muted);max-width:60em}
+.quiet{color:var(--muted);text-decoration:none;border-bottom:1px solid currentColor}
+.quiet:hover{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wm-link img{background:#FBF7EF;border-radius:50%}
+  :root:not([data-theme="light"]) .btn{color:#141712}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#form">Skip to the form</a>
 
-<nav class="nav">
+<nav class="nav" aria-label="Main">
   <a class="wm-link" href="../">
-    <img src="../img/emblem.png" alt="">
-    <span class="wm"><span class="a">HARMONY</span><span class="b">CARE</span>
+    <img src="../img/w/emblem-360.webp" alt="" width="360" height="390">
+    <span class="wm"><span class="a">HARMONY</span><span class="sp"> </span><span class="b">CARE</span>
       <span class="s">SUPPORT SERVICES</span></span>
   </a>
   <a class="l" href="../#work">What we do</a>
-  <a class="l" href="../#services">Services</a>
   <a class="l" href="../#story">Our story</a>
+  <a class="l" href="../#how">How it works</a>
   <a class="l" href="../#who">Who we are</a>
-  <a class="btn small" href="tel:0434721051">Call us</a>
+  <a class="l" href="../#services">Services</a>
+  <a class="btn small" href="tel:0434721051" aria-label="Call us on 0434 721 051"><span class="num">0434 721 051</span><span class="short">Call us</span></a>
 </nav>
 
 <main>
   <div class="wrap intro">
-    <span class="lbl">Getting started</span>
     <h1>Tell us a bit about you</h1>
     <p>This helps us work out whether we are the right fit, and what to talk about
       when we call. It takes about ten minutes.</p>
@@ -154,6 +186,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
         talk about in person, or leave it blank and we will ask when we speak.
         If filling in a form is not how you want to do this, call
         <a href="tel:0434721051">0434 721 051</a> and we will fill it in together.</p>
+    </div>
+    <div class="off" id="off" role="status" hidden>
+      <p><strong>This form is not switched on yet.</strong> Please call
+        <a href="tel:0434721051">0434 721 051</a> and we will go through it with you.</p>
     </div>
   </div>
 
@@ -358,20 +394,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
   </form>
 </main>
 
-<div class="end-art" aria-hidden="true"><img src="../img/making.jpg" alt=""></div>
+<div class="end-art" aria-hidden="true"><img src="../img/w/making-2200.webp" srcset="../img/w/making-1200.webp 1200w, ../img/w/making-2200.webp 2200w" sizes="100vw" width="2200" height="933" loading="lazy" decoding="async" alt=""></div>
 
 <footer class="foot">
   <div class="foot-in">
     <a class="wm-link" href="../">
-      <img src="../img/emblem.png" alt="">
-      <span class="wm"><span class="a">HARMONY</span><span class="b">CARE</span>
+      <img src="../img/w/emblem-900.webp" srcset="../img/w/emblem-360.webp 360w, ../img/w/emblem-900.webp 900w" sizes="(max-width:48em) 6rem, 15vw" width="900" height="975" loading="lazy" decoding="async" alt="">
+      <span class="wm"><span class="a">HARMONY</span><span class="sp"> </span><span class="b">CARE</span>
         <span class="s">SUPPORT SERVICES</span></span>
     </a>
     <div class="foot-links">
-      <div class="foot-col"><h4>Explore</h4>
+      <div class="foot-col"><p class="foot-h">Explore</p>
         <a href="../#work">What we do</a><a href="../#how">How it works</a>
         <a href="../#services">Services</a><a href="../#who">Who we are</a></div>
-      <div class="foot-col"><h4>Get in touch</h4>
+      <div class="foot-col"><p class="foot-h">Get in touch</p>
         <a href="tel:0434721051">0434 721 051</a>
         <a href="mailto:victoria@harmonycaresupportservices.com.au">Email us</a></div>
     </div>
@@ -398,6 +434,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
   var cerr = document.getElementById('consent-err');
 
   function say(msg, bad){ out.hidden=false; out.textContent=msg; out.classList.toggle('bad', !!bad); }
+
+  // Say it at the top while the form is off, not after ten minutes of typing.
+  if(!HOOK){ var off=document.getElementById('off'); if(off) off.hidden=false; }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
